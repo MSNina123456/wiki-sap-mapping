@@ -64,6 +64,7 @@ extends:
     settings:
       networkIsolationAdditionalDomainAllowList:
         - agentsupportapi.app.prod.gitops.startclean.microsoft.com
+        - nodejs.org
 
     preAgentSteps:
       # The 1ES Agency template injects Clone/Sync repo before preAgentSteps.
