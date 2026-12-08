@@ -17,6 +17,13 @@
 
 $ErrorActionPreference = 'Stop'
 
+# Repository hooks are also discovered by interactive Copilot CLI sessions.
+# This guard protects the WikiSapMapper agent running in Azure Pipelines; local
+# repository maintenance must remain able to update code and sync remotes.
+if (-not [string]::Equals($env:TF_BUILD, 'True', [StringComparison]::OrdinalIgnoreCase)) {
+    exit 0
+}
+
 $raw = [Console]::In.ReadToEnd()
 if ([string]::IsNullOrWhiteSpace($raw)) { exit 0 }
 
