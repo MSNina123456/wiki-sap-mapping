@@ -89,7 +89,7 @@ flowchart TD
 flowchart LR
   subgraph PRE[preAgentSteps]
     direction TB
-    N["UseNode@1<br/>install Node 20"]
+    N["UseNode@1<br/>install Node 24"]
     V["validate-catalog<br/>fail-fast exit 13"]
     D["download cache<br/>AgencyArtifact<br/>tags: cache-ready"]
     L["list-wiki-pages<br/>sha256 each page"]
@@ -157,4 +157,4 @@ Overrides take precedence over AI classification. Use sparingly — for pages wh
 | When org adds/renames products | Edit catalog | Edit `sap-catalog.json`, commit; **expect full cache rebuild** (catalog hash change). Pre-commit: `node .pipelines/wiki-sap-mapping/wiki-sap.mjs validate-catalog` locally |
 | Monthly | Verify Copilot license + Agency dispatch still works | One refresh dispatch end-to-end |
 | Quarterly | Sanity-check Top-20-per-leaf coverage | Look for leaves with 20+ pages in per-L1 files (could indicate keyword/description ambiguity) |
-| As-needed | Bump Node version | Edit `version: '20.x'` in pipeline yml under `UseNode@1` |
+| As-needed | Bump Node version | Edit `version: '24.x'` in pipeline yml under `UseNode@1` |

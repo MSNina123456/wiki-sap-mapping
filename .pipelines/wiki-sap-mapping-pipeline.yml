@@ -102,9 +102,9 @@ extends:
             Write-Host "[checkout] OK - HEAD=$head"
 
       - task: UseNode@1
-        displayName: 'Use Node 20.x'
+        displayName: 'Use Node 24.x'
         inputs:
-          version: '20.x'
+          version: '24.x'
 
       # All preAgentSteps below invoke the unified `wiki-sap.mjs` script
       # (subcommand-driven CLI replacing the old 10 separate .js files).
